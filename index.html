@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Lotre HP Samsung A10s</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    input, button, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+    .info {
+      background: #eef;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>🎟️ LOTRE HP</h1>
+  <p><b>Hadiah:</b> Samsung A10s</p>
+  <p><b>Harga:</b> Rp1.000 / orang</p>
+  <p><b>Batas:</b> 500 Peserta</p>
+
+  <div class="info">
+    <b>Transfer ke DANA:</b><br>
+    📱 088287187050
+  </div>
+
+  <input type="text" id="nama" placeholder="Nama Peserta">
+  
+  <select id="status">
+    <option value="Belum Transfer">Belum Transfer</option>
+    <option value="Sudah Transfer">Sudah Transfer</option>
+  </select>
+
+  <button onclick="tambahPeserta()">Daftar</button>
+
+  <p id="sisa"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+</div>
+
+<script>
+  let peserta = JSON.parse(localStorage.getItem("peserta")) || [];
+
+  function render() {
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+    peserta.forEach((p, i) => {
+      list.innerHTML += `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${p.nama}</td>
+          <td>${p.status}</td>
+        </tr>`;
+    });
+    document.getElementById("sisa").innerText =
+      "Sisa slot: " + (500 - peserta.length);
+  }
+
+  function tambahPeserta() {
+    const nama = document.getElementById("nama").value;
+    const status = document.getElementById("status").value;
+
+    if (!nama) {
+      alert("Nama wajib diisi!");
+      return;
+    }
+
+    if (peserta.length >= 500) {
+      alert("Kuota penuh!");
+      return;
+    }
+
+    peserta.push({ nama, status });
+    localStorage.setItem("peserta", JSON.stringify(peserta));
+    document.getElementById("nama").value = "";
+    render();
+  }
+
+  render();
+</script>
+
+</body>
+</html>
